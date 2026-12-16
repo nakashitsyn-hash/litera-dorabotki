@@ -1,0 +1,144 @@
+/* ── Доработки. Всё под html.novo: без класса страница выглядит как макет дизайнера ── */
+.nv-run,.nv-chips{display:none}
+html.novo{--r-l:28px;--r-m:20px;--r-s:12px;--soft:0 14px 34px rgba(17,17,18,.12);--ease2:cubic-bezier(.2,.7,.2,1)}
+/* 1. углы */
+.novo .ls-btn{border-radius:14px}
+.novo .ls-btn-xs{border-radius:10px}
+.novo .ls-lead-form input,.novo .ls-lead-form textarea,.novo .ls-lead-form .ls-btn{border-radius:14px}
+.novo .ls-lead-form .ls-agree input{border-radius:6px}
+.novo .ls-way label>span{border-radius:999px;padding-inline:16px}
+.novo .ls-menu-search input{border-radius:12px}
+.novo .ls-chat-fab{border-radius:50%}
+.novo .ls-chat-item{border-radius:12px}
+.novo .ls-review{border-radius:var(--r-m)}
+.novo .ls-work .ls-shots,.novo .ls-work>a>img,.novo .ls-short a{border-radius:var(--r-m);overflow:hidden}
+.novo .ls-modal{border-radius:var(--r-l)}
+.novo .ls-modal-close{border-radius:12px}
+.novo .ls-related img,.novo .ls-cms img,.novo .ls-cms [style*="background-image"]{border-radius:var(--r-m)}
+/* 2. отступы и размеры */
+.novo{--gap-block:44px}
+.novo .ls-dirs-else{margin-top:20px}
+@media (min-width:1024px){
+  .novo:root{--gap-block:56px;--t-display:46px;--t-h2:32px;--t-lead:28px;--t-sub:21px;--t-base:17px;--shell:1180px}
+  .novo .ls-hero.ls-home-hero img{height:min(42vh,370px)}
+  .novo .ls-home-head{padding-bottom:28px;margin-top:-14px}
+  .novo .ls-dirs-head{margin-bottom:20px}
+  .novo .ls-dir-shot{aspect-ratio:1/1}
+  .novo .ls-dir-num{margin-top:14px}
+  .novo .ls-dirs b{margin-top:8px}
+  .novo .ls-works-list{gap:24px 20px}
+  .novo .ls-work img,.novo .ls-work .ls-shots{aspect-ratio:2/1}
+  .novo .ls-reviews-grid{margin-top:20px}
+  .novo .ls-how-total{margin-top:24px;padding-top:16px}
+  .novo .ls-lead:has(.ls-hero){min-height:0}
+  .novo .ls-hero:not(.ls-home-hero){min-height:400px}
+}
+/* акция и форма: две карточки в сетке вместо полос во всю ширину */
+.novo .ls-promo-block{margin-inline:var(--side);border-radius:var(--r-l);overflow:hidden}
+.novo .ls-lead-form:not(.ls-order-in){margin-inline:var(--side);border-radius:var(--r-l);padding:32px}
+.novo .ls-promo-block+.ls-lead-form{margin-top:20px}
+.novo .ls-lead-mark{transition:rotate .8s var(--ease2),opacity .4s}
+.novo .ls-proof{margin-top:var(--gap-block)}
+@media (min-width:1024px){
+  .novo .ls-promo-art{min-height:280px}
+  .novo .ls-promo-body{padding:36px 40px}
+  .novo .ls-promo-desc{margin-top:12px}.novo .ls-promo-cta{margin-top:20px}
+  .novo .ls-lead-form:not(.ls-order-in){padding:40px;column-gap:56px}
+  .novo .ls-lead-mark{left:auto;right:40px;bottom:-70px;width:230px}
+}
+@media (max-width:599px){
+  .novo .ls-promo-block,.novo .ls-lead-form:not(.ls-order-in){margin-inline:12px}
+  .novo .ls-lead-form:not(.ls-order-in){padding:26px 18px}
+  .novo .ls-promo-art{min-height:170px}
+  .novo .ls-promo-body{padding:24px 20px 28px}
+  .novo .ls-dirs{padding:12px 12px 0}
+  .novo .ls-dirs ul{display:grid;gap:10px}
+  .novo .ls-dirs li,.novo .ls-dirs li+li{border:0}
+  .novo .ls-dirs a{margin:0;min-height:148px;border-radius:var(--r-m);overflow:hidden}
+  .novo .ls-dirs-else a{min-height:0;border-radius:0;overflow:visible}
+  .novo .ls-dir-text{margin-left:18px}.novo .ls-dir-count{margin-left:18px}
+  .novo .ls-work .ls-shots{border-radius:16px}
+}
+/* 3. «Что делаем»: приглушённые кадры, цвет по наведению */
+.novo .ls-dir-shot{border-radius:var(--r-m)}
+@media (min-width:600px){.novo .ls-dir-shot,.novo .ls-dir-shot.is-set{background:var(--surface-2);transform:translateZ(0)}}
+.novo .ls-dir-shot img,.novo .ls-dir-shot.is-set img{filter:grayscale(.78) contrast(.94);opacity:.82;transition:filter .5s var(--ease2),opacity .5s var(--ease2),scale .7s var(--ease2)}
+.novo .ls-dirs li>a{transition:translate .35s var(--ease2)}
+.novo .ls-dir-num::after{transition:background .4s}
+.novo .ls-dir-count::after{display:inline-block;transition:translate .3s var(--ease2)}
+.novo .ls-dirs li>a:focus-visible .ls-dir-shot img{filter:none;opacity:1}
+@media (hover:none){.novo .ls-dir-shot img,.novo .ls-dir-shot.is-set img{filter:grayscale(.25);opacity:1}}
+@media (hover:hover){
+  .novo .ls-dirs li:hover .ls-dir-shot{outline:0;box-shadow:var(--soft)}
+  .novo .ls-dirs li:hover .ls-dir-shot img{filter:none;opacity:1;scale:1.07}
+  .novo .ls-dirs li:hover>a{translate:0 -4px}
+  .novo .ls-dirs li:hover .ls-dir-num::after{background:var(--dir);height:2px}
+  .novo .ls-dirs li:hover b{color:var(--dir-ink)}
+  .novo .ls-dirs li:hover .ls-dir-count::after{translate:6px 0}
+}
+@media (min-width:1024px) and (hover:hover){
+  .novo .nv-chips{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;pointer-events:none}
+  .novo .nv-chips span{margin:0;padding:7px 11px;border-radius:999px;background:#fff;color:var(--ink);font-size:13px;line-height:1.1;box-shadow:0 4px 14px rgba(17,17,18,.12);opacity:0;translate:0 12px;transition:opacity .25s var(--ease2),translate .35s var(--ease2)}
+  .novo .ls-dirs li:hover .nv-chips span{opacity:1;translate:0 0}
+  .novo .ls-dirs li:hover .nv-chips span:nth-child(2){transition-delay:.06s}
+  .novo .ls-dirs li:hover .nv-chips span:nth-child(3){transition-delay:.12s}
+}
+/* 4. бегущая строка клиентов */
+.novo .ls-clients{overflow:hidden;view-timeline:none;margin-top:0;padding:8px 0 32px}
+.novo .ls-clients>ul:not(.nv-track){display:none}
+.novo .nv-run{display:block;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.nv-run p{margin:0 0 16px;text-align:center;font-size:15px;color:var(--on-dark-4)}
+.novo .ls-clients .nv-track{display:flex;width:max-content;gap:14px;padding:8px 0;margin:0;mix-blend-mode:normal;animation:nv-run 48s linear infinite;animation-timeline:auto;animation-range:normal}
+.novo .nv-track li{flex:none;display:grid;place-items:center;width:148px;height:92px;border-radius:18px;background:#fff;transition:scale .35s var(--ease2),opacity .35s;opacity:.86}
+.novo .ls-clients .nv-track img{width:auto;height:80px;max-width:128px;object-fit:contain;filter:grayscale(1);opacity:.8;transition:filter .35s,opacity .35s}
+.novo .nv-run:hover .nv-track{animation-play-state:paused}
+.novo .nv-track li:hover{scale:1.08;opacity:1}
+.novo .ls-clients .nv-track li:hover img{filter:none;opacity:1}
+@keyframes nv-run{to{transform:translateX(calc(-50% - 7px))}}
+@media (max-width:599px){.novo .nv-track li{width:116px;height:74px;border-radius:14px}.novo .ls-clients .nv-track img{height:64px;max-width:102px}}
+/* 5. наведения */
+.novo .ls-btn{transition:background-color .2s,color .2s,translate .25s var(--ease2),box-shadow .25s,scale .14s}
+@media (hover:hover){
+  .novo .ls-btn:hover:not(:disabled){translate:0 -2px;box-shadow:0 10px 22px rgba(17,17,18,.2)}
+  .novo .ls-home-head .ls-btn:hover,.novo .ls-promo-block .ls-btn:hover{box-shadow:0 10px 30px rgba(255,255,255,.18)}
+  .novo .ls-work a{overflow:visible}
+  .novo .ls-work .ls-shots{transition:box-shadow .35s,translate .35s var(--ease2)}
+  .novo .ls-work a:hover .ls-shots{box-shadow:0 18px 40px rgba(17,17,18,.2);translate:0 -4px}
+  .novo .ls-work b{transition:translate .35s var(--ease2)}
+  .novo .ls-work a:hover b{translate:4px 0}
+  .novo .ls-review{border:1px solid transparent;transition:background-color .3s,box-shadow .35s,translate .35s var(--ease2),border-color .3s}
+  .novo .ls-review:hover{background:#fff;border-color:var(--line);box-shadow:var(--soft);translate:0 -4px}
+  .novo .ls-how-pic{transition:translate .45s var(--ease2),scale .45s var(--ease2);transform-origin:0 100%}
+  .novo .ls-how li:hover .ls-how-pic{translate:0 -5px;scale:1.06}
+  .novo .ls-lead-form:hover .ls-lead-mark{rotate:14deg;opacity:.2}
+  .novo .ls-promo-block{transition:box-shadow .4s}
+  .novo .ls-promo-block:hover{box-shadow:0 22px 50px rgba(17,17,18,.28)}
+  .novo .ls-promo-block:hover .ls-promo-tone i{animation-duration:6s}
+  .novo .ls-related li img,.novo .ls-related a img{transition:scale .5s var(--ease2)}
+  .novo .ls-topnav a,.novo .ls-topnav button{transition:opacity .2s}
+  .novo .ls-topnav:hover>*:not(:hover){opacity:.6}
+}
+/* 6. шапка не накладывается на заголовок */
+.novo .ls-topbar.nv-over:not(.ls-is-stuck):not(.ls-menu-open){--bar-bg:rgba(17,17,18,.94);backdrop-filter:blur(10px)}
+/* 7. подвал на телефоне */
+@media (max-width:599px){.novo .ls-foot-group ul:not(.ls-legal){grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){
+  .novo .ls-clients .nv-track{animation:none}.novo .nv-run{overflow-x:auto}
+  .novo *{transition-duration:.01s!important}
+}
+/* панель сравнения — не часть сайта */
+.nv-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;display:flex;gap:6px;padding:6px;border-radius:999px;background:#fff;box-shadow:0 10px 36px rgba(0,0,0,.28),0 0 0 1px rgba(17,17,18,.08);font:500 14px/1 Inter,system-ui,sans-serif}
+.nv-bar button,.nv-bar a{appearance:none;border:0;background:transparent;color:#3d3d40;font:inherit;padding:11px 15px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.nv-bar [aria-pressed=true],.nv-bar [aria-current]{background:#111112;color:#fff}
+.nv-bar i{width:1px;margin:6px 2px;background:#dcdce1}
+@media (max-width:599px){.nv-bar{font-size:13px;left:12px;transform:none;bottom:14px}.nv-bar button,.nv-bar a{padding:11px 10px}}
+.cookie-popup{display:none!important}
+.novo .ls-dir-shot img,.novo .ls-dir-shot.is-set img{filter:grayscale(.65) contrast(.96);opacity:.88}
+@media (hover:hover){.novo .ls-dirs li:hover .ls-dir-shot img,.novo .ls-dirs li:hover .ls-dir-shot.is-set img{filter:none;opacity:1}}
+@media (min-width:1024px){.novo .ls-foot{padding-top:44px;padding-bottom:64px}.nv-bar{left:24px;transform:none}}
+.novo .ls-dir-count::after{content:'\00a0→';white-space:pre}
+.novo .ls-proof .ls-clients{padding-top:36px}
+.novo .ls-short-play{border-radius:50%}
+.novo .ls-cms .product-quiz{margin-top:0}
+/* снимок страницы без скриптов сайта: стрелки слайдера с одним роликом не нужны */
+.swiper-buttons{display:none!important}

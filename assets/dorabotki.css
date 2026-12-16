@@ -142,3 +142,113 @@ html.novo{--r-l:28px;--r-m:20px;--r-s:12px;--soft:0 14px 34px rgba(17,17,18,.12)
 .novo .ls-cms .product-quiz{margin-top:0}
 /* снимок страницы без скриптов сайта: стрелки слайдера с одним роликом не нужны */
 .swiper-buttons{display:none!important}
+
+/* ── 11. Меню ─────────────────────────────────────────────────────── */
+.nv-col{display:contents}
+.nv-x,.nv-shade{display:none}
+html.novo{--nv-top:76px}
+/* «Услуги» на компьютере: светлая панель под шапкой, а не чёрная полоса */
+@media (min-width:1024px){
+  .novo .nv-shade{display:block;position:fixed;inset:0;z-index:4;background:rgba(17,17,18,.42);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+  .novo .ls-is-menu .nv-shade,.novo.nv-dim .nv-shade{opacity:1;visibility:visible;transition-delay:0s}
+  .novo .ls-menu{inset:var(--nv-top) var(--side) auto;max-height:calc(100dvh - var(--nv-top) - 20px);padding:14px;border:0;border-radius:28px;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.34);transform:translateY(-10px) scale(.985);transform-origin:20% 0;transition:transform .32s var(--ease2),opacity .2s,visibility 0s .3s}
+  .novo .ls-menu.ls-is-open{transform:none;transition-delay:0s}
+  .novo .ls-menu>.ls-menu-search,.novo .ls-menu>.ls-menu-hints{display:none}
+  .novo .ls-menu-main{grid-auto-flow:row;grid-template-columns:1.72fr 1fr 1fr 1fr;grid-template-rows:none;gap:6px;padding:0;border:0;align-items:stretch}
+  .novo .nv-col{display:flex;flex-direction:column;min-width:0;padding:10px 10px 14px;border-radius:20px;transition:background-color .25s,opacity .25s}
+  .novo .nv-thumb{display:block;height:104px;border-radius:14px;overflow:hidden;background:var(--surface-2)}
+  .novo .nv-thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(.65);opacity:.88;transition:filter .4s,opacity .4s,scale .6s var(--ease2)}
+  .novo .ls-menu-group{display:block;padding:14px 8px 0;color:var(--ink);font-size:19px;line-height:1.15;transition:color .2s}
+  .novo .ls-menu-group:hover{opacity:1}
+  .novo .ls-menu-group .ls-nw{white-space:normal}
+  .novo .nv-count{display:block;margin-top:5px;font:400 14px/1.3 Inter,interCyrillic,interLatin,sans-serif;letter-spacing:0;color:var(--muted)}
+  .novo .ls-menu-sub>div{padding:8px 0 0}
+  .novo .nv-col:first-child .ls-menu-sub>div{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+  .novo .ls-menu-sub a{padding:8px;border-radius:10px;color:var(--ink-2);font-size:15px;line-height:1.25;transition:background-color .18s,color .18s,translate .25s var(--ease2)}
+  .novo .ls-menu-sub .ls-menu-all{display:none}
+  .novo .ls-menu a:focus-visible{outline-color:var(--ink);outline-offset:-2px}
+  .novo .nv-strip{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:8px;padding:12px 12px 12px 18px;border-radius:18px;background:var(--surface);font-size:15px;color:var(--ink-2)}
+  .novo .nv-strip span{display:flex;align-items:center;gap:18px}
+  .novo .nv-strip a:not(.ls-btn){color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+}
+@media (min-width:1024px) and (hover:hover){
+  .novo .nv-col:hover{background:var(--surface)}
+  .novo .nv-col:hover .nv-thumb img{filter:none;opacity:1;scale:1.05}
+  .novo .nv-col:hover .ls-menu-group{color:var(--dir-ink)}
+  .novo .ls-menu-sub a:hover{background:#fff;color:var(--ink);translate:3px 0}
+}
+.novo .ls-topnav-menu svg{transition:rotate .25s var(--ease2)}
+/* Поиск: такая же светлая панель */
+.novo .ls-topbar-search .ls-menu-search input{border-radius:11px}
+.ls-topbar-search .ls-menu-hints[hidden]{display:none}
+@media (min-width:1024px){
+  .novo .ls-topbar-search:has(.ls-menu-hints:not([hidden])) .ls-menu-search{width:320px}
+  .novo .ls-topbar .ls-topbar-search:has(.ls-menu-hints:not([hidden])) .ls-menu-search input{background:#fff;color:var(--ink);border:0;box-shadow:0 0 0 2px var(--ink)}
+  .novo .ls-topbar .ls-topbar-search .ls-menu-hints{top:calc(100% + 10px);width:380px;padding:14px 10px 10px;border:0;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 24px 64px rgba(0,0,0,.3);animation:nv-in .22s var(--ease2)}
+  .novo .ls-topbar .ls-menu-hints a{padding:9px 10px;border-radius:12px;color:var(--ink);transition:background-color .15s}
+  .novo .ls-topbar .ls-menu-hints li+li{border:0}
+  .novo .ls-menu-hints-title,.novo .ls-menu-hints-empty{padding:0 10px;font-size:13px;color:var(--muted)}
+  .novo .ls-menu-hints span{color:var(--muted);font-size:13px}
+  .novo .ls-topbar .ls-menu-hints a:hover,.novo .ls-topbar .ls-menu-hints a.nv-on{background:var(--surface)}
+  .novo .ls-menu-hints mark{background:none;color:inherit;box-shadow:inset 0 -2px #d91aa4}
+}
+.ls-menu-hints mark{background:none;color:inherit}
+@keyframes nv-in{from{opacity:0;translate:0 -6px}}
+/* Телефон */
+@media (max-width:1023px){
+  .novo .ls-menu{transform:translateY(12px);padding-bottom:96px}
+  .novo .ls-menu.ls-is-open{transform:none}
+  .novo .ls-menu-search{margin:14px 12px 0}
+  .novo .ls-menu-search input{height:50px;border:0;border-radius:16px;background:rgba(255,255,255,.1)}
+  .novo .ls-menu-main{gap:8px;padding:12px 12px 0}
+  .novo .nv-col{display:block;border-radius:20px;background:rgba(255,255,255,.07);overflow:hidden;transition:background-color .3s}
+  .novo .nv-col.nv-open{background:rgba(255,255,255,.12)}
+  .novo .ls-menu-group{display:grid;grid-template-columns:60px 1fr 36px;align-items:center;gap:0 14px;padding:10px 12px 10px 10px;font-size:19px;line-height:1.15}
+  .novo .ls-menu-group .ls-nw{white-space:normal}
+  .novo .ls-menu-group .ls-menu-group-name{grid-column:2;grid-row:1}
+  .novo .ls-menu-group .ls-menu-group-name svg{display:none}
+  .novo .nv-thumb{display:block;grid-column:1;grid-row:1/3;width:60px;height:60px;border-radius:14px;overflow:hidden}
+  .novo .nv-thumb img{width:100%;height:100%;object-fit:cover}
+  .novo .nv-count{display:block;grid-column:2;margin-top:3px;font:400 13px/1.3 Inter,interCyrillic,interLatin,sans-serif;letter-spacing:0;color:var(--on-dark-4)}
+  .novo .nv-chev{display:grid;place-items:center;grid-column:3;grid-row:1/3;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);transition:rotate .3s var(--ease2),background-color .3s,color .3s}
+  .novo .nv-chev svg{margin:0;transform:none!important}
+  .novo .nv-open .nv-chev{rotate:180deg;background:#fff}.novo .nv-open .nv-chev svg{color:var(--ink)}
+  .novo .ls-menu-sub>div{padding:0 12px}
+  .novo .ls-menu-sub.ls-is-open>div{padding-bottom:12px}
+  .novo .ls-menu-sub a{padding:12px 4px;border-top:1px solid rgba(255,255,255,.1);color:#e7e8ec;font-size:16px}
+  .novo .ls-menu-sub .ls-menu-all{font-weight:600;color:#fff}
+  .novo .ls-menu-more{flex-direction:row;gap:8px;margin-top:8px;padding:0 12px;border:0}
+  .novo .ls-menu-more a{flex:1;padding:14px 8px;border-radius:16px;background:rgba(255,255,255,.07);text-align:center;text-decoration:none;font-size:16px}
+  .novo .ls-menu-foot{padding:14px 20px 0}
+  .novo .ls-menu-foot .ls-menu-links,.novo .ls-menu-foot a[href^=tel]{display:none}
+  .novo .nv-dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:2;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;padding:8px;border-radius:22px;background:#26262a;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+  .novo .nv-dock a{display:grid;place-items:center;height:48px;border-radius:15px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font:500 15px/1 Inter,interCyrillic,interLatin,sans-serif}
+  .novo .nv-dock a:first-child{background:#fff;color:var(--ink);font-family:raptor,sans-serif;font-weight:700}
+  .ls-is-menu .nv-bar,.ls-is-menu .ls-chat{display:none}
+}
+@media (min-width:600px) and (max-width:1023px){.novo .ls-menu-main,.novo .ls-menu-more,.novo .ls-menu-foot{padding-inline:var(--side)}.novo .ls-menu-search{margin-inline:var(--side)}}
+/* Чат: карточка вместо двух отдельных кнопок */
+.novo .ls-chat-list{align-items:stretch;gap:4px;width:232px;padding:14px 8px 8px;border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.28);opacity:0;visibility:hidden;translate:0 10px;scale:.97;transform-origin:100% 100%;transition:opacity .2s,translate .28s var(--ease2),scale .28s var(--ease2),visibility 0s .28s}
+.novo .ls-chat-list.ls-is-open{opacity:1;visibility:visible;translate:0 0;scale:1;transition-delay:0s}
+.novo .nv-chat-head{display:block;padding:0 10px 8px;font-size:14px;line-height:1.35;color:var(--muted)}
+.novo .nv-chat-head b{display:block;margin-bottom:2px;font-size:16px;font-weight:600;color:var(--ink)}
+.novo .ls-chat-item,.novo .ls-chat-list.ls-is-open .ls-chat-item{justify-content:flex-start;gap:12px;height:46px;padding:0 10px;border-radius:13px;background:transparent;box-shadow:none;opacity:1;transform:none;font:500 16px/1 Inter,interCyrillic,interLatin,sans-serif}
+.novo .ls-chat-item img{width:24px;height:24px;border-radius:7px}
+.novo .ls-chat-item svg{width:24px;height:24px}
+@media (hover:hover){.novo .ls-chat-item.ls-btn:hover{background:var(--surface);translate:none;box-shadow:none}}
+.novo .ls-chat-fab{transition:background-color .18s,scale .25s var(--ease2)}
+@media (hover:hover){.novo .ls-chat-fab:hover{scale:1.07}}
+
+.nv-x2{display:none}.novo .nv-x2{display:block}
+@media (max-width:1023px){.novo .nv-strip{display:none}}
+.novo .ls-chat-item.nv-x{display:flex}
+@media (min-width:1024px){
+  .novo .ls-menu-group{padding:0}
+  .novo .nv-thumb{margin-bottom:13px}
+  .novo .ls-menu-group-name,.novo .nv-count{padding-inline:8px}
+  .novo .ls-menu-group-name{display:block}
+  .novo .nv-col:first-child .ls-menu-sub>div{display:block;columns:2;column-gap:8px}
+  .novo .nv-col:first-child .ls-menu-sub a{display:block;break-inside:avoid}
+}
+@media (max-width:1023px){.novo .ls-topbar.ls-menu-open .ls-topbar-cta{display:none}}
+@media (min-width:1024px){.novo .nv-col .ls-menu-sub .ls-menu-all.ls-menu-all.ls-menu-all{display:none}.novo .nv-col:first-child .ls-menu-sub .ls-menu-all{display:none}}

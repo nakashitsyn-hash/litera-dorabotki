@@ -252,3 +252,34 @@ html.novo{--nv-top:76px}
 }
 @media (max-width:1023px){.novo .ls-topbar.ls-menu-open .ls-topbar-cta{display:none}}
 @media (min-width:1024px){.novo .nv-col .ls-menu-sub .ls-menu-all.ls-menu-all.ls-menu-all{display:none}.novo .nv-col:first-child .ls-menu-sub .ls-menu-all{display:none}}
+
+/* ── 12. Главная картинка: предметы плывут и тянутся за курсором, размер прежний ── */
+.nv-stage{display:contents}.nv-stage i{display:none}
+.novo .nv-stage{--px:0;--py:0;display:block;position:relative;width:fit-content;max-width:100%;margin:0 auto}
+@media (min-width:1024px){.novo .nv-stage{-webkit-mask:linear-gradient(90deg,#0000,#000 10%,#000 90%,#0000),linear-gradient(#0000,#000 12%,#000 72%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 10%,#000 90%,#0000),linear-gradient(#0000,#000 12%,#000 72%,#0000);mask-composite:intersect}}
+@media (max-width:1023px){.novo .nv-stage i{--s:.55}}
+.novo .ls-home-hero .nv-stage img{opacity:0;-webkit-mask:none;mask:none}
+.novo .nv-stage i{display:block;position:absolute;background-size:100% 100%;translate:calc(var(--px)*var(--f)) calc(var(--py)*var(--f)*.7);transition:translate .6s var(--ease2);animation:nv-float var(--t) ease-in-out infinite alternate;animation-delay:var(--d);will-change:transform,translate}
+@keyframes nv-float{from{transform:translate(calc(var(--k)*var(--s,1)*-5px),calc(var(--k)*var(--s,1)*4px)) rotate(calc(var(--k)*-.9deg))}to{transform:translate(calc(var(--k)*var(--s,1)*5px),calc(var(--k)*var(--s,1)*-5px)) rotate(calc(var(--k)*.9deg)) scale(1.015)}}
+/* ── 13. «Что делаем»: блок под курсором раскрывается, соседи уступают место ── */
+@media (min-width:1024px) and (hover:hover){
+  .novo .ls-dirs:not(.ls-dirs-more) .ls-dirs-in{container-type:inline-size}
+  .novo .ls-dirs:not(.ls-dirs-more) ul{--a:1fr;--b:1fr;--c:1fr;--e:1fr;grid-template-columns:minmax(0,var(--a)) minmax(0,var(--b)) minmax(0,var(--c)) minmax(0,var(--e));transition:grid-template-columns .5s var(--ease2)}
+  .novo .ls-dirs:not(.ls-dirs-more) ul:has(>li:nth-child(1):is(:hover,:focus-within)){--a:1.55fr}
+  .novo .ls-dirs:not(.ls-dirs-more) ul:has(>li:nth-child(2):is(:hover,:focus-within)){--b:1.55fr}
+  .novo .ls-dirs:not(.ls-dirs-more) ul:has(>li:nth-child(3):is(:hover,:focus-within)){--c:1.55fr}
+  .novo .ls-dirs:not(.ls-dirs-more) ul:has(>li:nth-child(4):is(:hover,:focus-within)){--e:1.55fr}
+  .novo .ls-dirs:not(.ls-dirs-more) .ls-dir-shot,.novo .ls-dirs:not(.ls-dirs-more) .ls-dir-shot.is-set{aspect-ratio:auto;height:calc((100cqw - 60px)/4)}
+  .novo .ls-dirs:not(.ls-dirs-more) li:hover .ls-dir-shot img{scale:1.02}
+}
+@media (prefers-reduced-motion:reduce){.novo .nv-stage i{animation:none;translate:none}.novo .ls-dirs ul{transition:none!important}}
+
+.nv-in{display:none}.novo .nv-in{display:block;position:absolute;inset:0}
+@media (max-width:1023px){.novo .nv-stage{width:100%}.novo .nv-in{inset:auto;left:0;width:100%;aspect-ratio:1080/627;top:calc((min(52.6316vw,52vh) - 58.0556vw)*.4)}}
+/* без дрожания: текст не переносится заново при раскрытии, просвет между карточками не сбрасывает наведение */
+@media (min-width:1024px) and (hover:hover){
+  .novo .ls-dirs:not(.ls-dirs-more) .ls-dir-text{width:calc((100cqw - 60px)/4.55)}
+  .novo .ls-dirs:not(.ls-dirs-more) li{position:relative}
+  .novo .ls-dirs:not(.ls-dirs-more) li::before{content:"";position:absolute;inset:0 -10.5px}
+  .novo .ls-dirs:not(.ls-dirs-more) li>a{position:relative;z-index:1}
+}

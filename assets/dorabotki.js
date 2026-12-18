@@ -61,4 +61,7 @@ const apply=(n,keep)=>{let el,y;if(keep){el=$$('main section,main .ls-lead,foote
  R.classList.toggle('novo',n);$$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='1')===n));if(el&&scrollY>40)scrollBy({top:el.getBoundingClientRect().top-y,behavior:'instant'});onScroll();history.replaceState(null,'',n?'#stalo':'#bylo')};
 $$('[data-v]').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.v==='1',true)));
 $$('.nv-bar a').forEach(a=>a.addEventListener('click',()=>{a.href=a.href.split('#')[0]+location.hash}));
+// главная картинка: предметы тянутся за курсором
+const stage=$('.nv-stage'),lead=$('.ls-home-lead');if(stage&&lead){lead.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect(),q=v=>Math.max(-1,Math.min(1,v));stage.style.setProperty('--px',q((e.clientX-r.left-r.width/2)/(r.width*.75)).toFixed(3));stage.style.setProperty('--py',q((e.clientY-r.top-r.height/2)/(r.height*.75)).toFixed(3))});
+ lead.addEventListener('pointerleave',()=>{stage.style.setProperty('--px',0);stage.style.setProperty('--py',0)})}
 apply(location.hash!=='#bylo',false)})();
